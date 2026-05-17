@@ -1,0 +1,137 @@
+/* ============================================================
+   Library Management System — Custom Styles
+   BCS-651 | AKTU
+   ============================================================ */
+
+:root {
+    --lms-primary:    #1a3a5c;
+    --lms-accent:     #2563eb;
+    --lms-success:    #16a34a;
+    --lms-warning:    #d97706;
+    --lms-danger:     #dc2626;
+    --lms-sidebar-bg: #0f2744;
+    --lms-sidebar-w:  260px;
+    --lms-text:       #1e293b;
+    --lms-muted:      #64748b;
+    --lms-border:     #e2e8f0;
+    --lms-bg:         #f8fafc;
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+body { background: var(--lms-bg); color: var(--lms-text); font-family: 'Segoe UI', system-ui, sans-serif; }
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+#sidebar {
+    width: var(--lms-sidebar-w);
+    min-height: 100vh;
+    background: var(--lms-sidebar-bg);
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 1000;
+    transition: transform .3s ease;
+    display: flex;
+    flex-direction: column;
+}
+#sidebar .sidebar-brand {
+    padding: 1.5rem 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+#sidebar .sidebar-brand h5 { color: #fff; font-weight: 700; font-size: .95rem; margin-bottom: .1rem; }
+#sidebar .sidebar-brand small { color: rgba(255,255,255,.5); font-size: .75rem; }
+
+#sidebar .nav-link {
+    color: rgba(255,255,255,.7);
+    padding: .6rem 1.25rem;
+    border-radius: 8px;
+    margin: 2px .75rem;
+    transition: all .2s;
+    font-size: .875rem;
+}
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+}
+#sidebar .nav-link i { width: 20px; text-align: center; margin-right: 8px; }
+#sidebar .nav-section {
+    padding: .5rem 1.25rem .2rem;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: rgba(255,255,255,.35);
+}
+#sidebar .sidebar-footer {
+    margin-top: auto;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+/* ── Main content ──────────────────────────────────────────── */
+#main-content {
+    margin-left: var(--lms-sidebar-w);
+    min-height: 100vh;
+}
+
+/* ── Top navbar ────────────────────────────────────────────── */
+.top-navbar {
+    background: #fff;
+    border-bottom: 1px solid var(--lms-border);
+    padding: .75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.card { border: 1px solid var(--lms-border); border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.card-header { background: #fff; border-bottom: 1px solid var(--lms-border); font-weight: 600; }
+
+/* ── Stat cards (dashboard) ────────────────────────────────── */
+.stat-card {
+    border-radius: 12px;
+    padding: 1.25rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.stat-card .stat-icon { font-size: 2rem; opacity: .85; }
+.stat-card .stat-value { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat-card .stat-label { font-size: .8rem; opacity: .85; margin-top: .15rem; }
+.stat-books    { background: linear-gradient(135deg, #1a3a5c, #2563eb); }
+.stat-members  { background: linear-gradient(135deg, #065f46, #16a34a); }
+.stat-issued   { background: linear-gradient(135deg, #92400e, #d97706); }
+.stat-overdue  { background: linear-gradient(135deg, #7f1d1d, #dc2626); }
+
+/* ── Tables ────────────────────────────────────────────────── */
+.table th { background: var(--lms-bg); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--lms-muted); }
+.table td { vertical-align: middle; font-size: .875rem; }
+.table-hover tbody tr:hover { background: #f0f4ff; }
+
+/* ── Badge availability ────────────────────────────────────── */
+.badge-available { background: #dcfce7; color: #16a34a; }
+.badge-unavailable { background: #fee2e2; color: #dc2626; }
+
+/* ── Book cover placeholder ────────────────────────────────── */
+.book-cover-placeholder {
+    width: 80px; height: 110px;
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: #818cf8; font-size: 1.5rem;
+}
+
+/* ── Overdue highlight ─────────────────────────────────────── */
+.row-overdue { background: #fff5f5 !important; }
+.row-overdue td { color: var(--lms-danger); }
+
+/* ── Flash messages ────────────────────────────────────────── */
+.flash-container { position: fixed; top: 1rem; right: 1rem; z-index: 9999; min-width: 300px; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main-content { margin-left: 0; }
+}

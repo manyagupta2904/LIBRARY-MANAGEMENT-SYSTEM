@@ -1,0 +1,35 @@
+# Environment & secrets
+.env
+*.env.local
+
+# PHP
+/vendor/
+composer.lock
+
+# Uploads (user content — don't commit)
+/public/uploads/covers/*
+!/public/uploads/covers/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+/logs/
+*.log
+
+# Build / cache
+/cache/
+*.cache
+
+# Database dumps (unless intentional seeds)
+*.sql.gz
+*.dump
